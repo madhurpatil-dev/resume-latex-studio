@@ -55,28 +55,6 @@
   margin-bottom: 20px;
 }
 
-.studio-footer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 6px;
-  margin-top: 24px;
-  padding-top: 16px;
-  color: var(--muted);
-  border-top: 1px solid var(--border);
-  font-size: 0.82rem;
-}
-
-.studio-footer a {
-  color: var(--accent);
-  font-weight: 650;
-  text-decoration: none;
-}
-
-.studio-footer a:hover {
-  text-decoration: underline;
-}
-
 .eyebrow {
   margin: 0 0 8px;
   color: var(--accent);
