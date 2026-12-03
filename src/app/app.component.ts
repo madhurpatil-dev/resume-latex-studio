@@ -42,7 +42,6 @@ import { ResumeLatexStudioComponent } from './components/resume-latex-studio/res
 
     .app-content {
       flex: 1 0 auto;
-      padding: 18px 18px 0;
     }
 
     .site-footer {
