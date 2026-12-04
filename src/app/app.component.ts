@@ -23,7 +23,7 @@ import { ResumeLatexStudioComponent } from './components/resume-latex-studio/res
             <span>Madhur Patil</span>
           </a>
           <span class="footer-message">Designed &amp; built with care.</span>
-          <span class="footer-copyright">© 2026 Madhur Patil</span>
+          <span class="footer-copyright">© 2027 Madhur Patil</span>
         </div>
       </footer>
     </div>
