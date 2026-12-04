@@ -4,7 +4,7 @@ A standalone, static Angular application for entering resume details, editing th
 
 ## Run locally
 
-Use Node.js 26.13.0 or later.
+Use Node.js 26.14.0 or later.
 
 ```sh
 npm install
