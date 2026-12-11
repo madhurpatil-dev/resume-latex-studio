@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, OnDestroy, ViewChild, computed, signal } from '@angular/core';
+import { Component, ElementRef, HostListener, OnDestroy, ViewChild, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
 import type { SafeResourceUrl } from '@angular/platform-browser';
@@ -156,7 +156,12 @@ export class ResumeLatexStudioComponent implements OnDestroy {
     } catch {
       this.autoSaveMessage.set('Saved form data could not be loaded; starting with blank fields.');
     }
-    this.loadAvailableTemplates();
+    try {
+      const savedTheme = localStorage.getItem('resume-latex-studio-theme');
+      if (savedTheme === 'dark') this.darkTheme.set(true);
+    } catch {
+      // Theme persistence unavailable; default theme is used.
+    }
     this.updateGeneratedCode();
   }
 
@@ -186,6 +191,26 @@ export class ResumeLatexStudioComponent implements OnDestroy {
 
   addEntry(section: ResumeEntrySection): void {
     this.details.update((details) => ({ ...details, [section]: [...details[section], createEmptyResumeEntry()] }));
+    this.onDetailsChanged();
+  }
+
+  reorderEntry(section: ResumeEntrySection, fromIndex: number, toIndex: number): void {
+    this.details.update((details) => {
+      const entries = [...details[section]];
+      const [moved] = entries.splice(fromIndex, 1);
+      entries.splice(toIndex, 0, moved);
+      return { ...details, [section]: entries };
+    });
+    this.onDetailsChanged();
+  }
+
+  duplicateEntry(section: ResumeEntrySection, index: number): void {
+    this.details.update((details) => {
+      const entries = [...details[section]];
+      const duplicated = { ...entries[index], organization: `${entries[index].organization} (copy)` };
+      entries.splice(index + 1, 0, duplicated);
+      return { ...details, [section]: entries };
+    });
     this.onDetailsChanged();
   }
 
@@ -276,8 +301,62 @@ export class ResumeLatexStudioComponent implements OnDestroy {
     }
   }
 
+  downloadResumeData(): void {
+    const data = {
+      details: this.details(),
+      generatedLaTeX: this.latexCode()
+    };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    this.downloadFile(blob, 'resume-data.json');
+  }
+
+  loadResumeData(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    if (!input.files || input.files.length === 0) return;
+
+    const file = input.files[0];
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const data = JSON.parse(e.target?.result as string);
+        this.details.set(data.details);
+        this.latexCode.set(data.generatedLaTeX);
+        this.autoSaveMessage.set('Resume data loaded');
+      } catch (error) {
+        this.autoSaveMessage.set('Failed to load resume data. Please check the file format.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
   toggleTheme(): void {
     this.darkTheme.update((isDark) => !isDark);
+    try {
+      localStorage.setItem('resume-latex-studio-theme', this.darkTheme() ? 'dark' : 'light');
+    } catch {
+      // Storage unavailable; theme only applies to this session.
+    }
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  handleKeydown(event: KeyboardEvent): void {
+    if (event.ctrlKey || event.metaKey) {
+      switch (event.key) {
+        case 'Enter':
+          event.preventDefault();
+          this.compile();
+          break;
+        case 's':
+          event.preventDefault();
+          this.onDetailsChanged();
+          this.autoSaveMessage.set('Saved on this device');
+          break;
+      }
+      return;
+    }
+    if (event.key === 'Escape') {
+      this.clearCompileResult();
+    }
   }
 
   private onDetailsChanged(): void {

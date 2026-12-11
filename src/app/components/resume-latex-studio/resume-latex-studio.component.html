@@ -40,17 +40,13 @@
           <p>Required: your name and at least one Experience, Education, or Projects entry.</p>
         </div>
         <div class="heading-actions">
-          <label class="form-field template-selector">
-            <span>Template</span>
-            <select [value]="templateId()" (change)="selectTemplate($event)" aria-label="Resume template">
-              @for (tmpl of availableTemplates(); track tmpl.id) {
-                <option [value]="tmpl.id" [title]="tmpl.description">
-                  {{ tmpl.name }}{{ tmpl.isATSFriendly ? ' (ATS-friendly)' : '' }}
-                </option>
-              }
-            </select>
-          </label>
           <button class="text-button" type="button" (click)="loadSample()">Load sample</button>
+      <button class="text-button" type="button" (click)="clearResume()">New resume</button>
+          <button class="text-button" type="button" (click)="downloadResumeData()">Export JSON</button>
+          <label class="text-button" style="cursor: pointer;">
+            Import JSON
+            <input type="file" accept=".json" (change)="loadResumeData($event)" class="visually-hidden" aria-label="Import resume JSON">
+          </label>
         </div>
       </div>
 
@@ -122,6 +118,11 @@
                 </label>
               </div>
               <button type="button" class="remove-button" (click)="removeEntry('experience', $index)">Remove experience</button>
+              <div class="entry-actions">
+                <button type="button" class="text-button" (click)="reorderEntry('experience', $index, $index - 1)" [disabled]="$index === 0">Move up</button>
+                <button type="button" class="text-button" (click)="reorderEntry('experience', $index, $index + 1)" [disabled]="($index + 1) >= details().experience.length">Move down</button>
+                <button type="button" class="text-button" (click)="duplicateEntry('experience', $index)">Duplicate</button>
+              </div>
             </fieldset>
           }
         </section>
@@ -157,6 +158,11 @@
                 </label>
               </div>
               <button type="button" class="remove-button" (click)="removeEntry('education', $index)">Remove education</button>
+              <div class="entry-actions">
+                <button type="button" class="text-button" (click)="reorderEntry('education', $index, $index - 1)" [disabled]="$index === 0">Move up</button>
+                <button type="button" class="text-button" (click)="reorderEntry('education', $index, $index + 1)" [disabled]="($index + 1) >= details().education.length">Move down</button>
+                <button type="button" class="text-button" (click)="duplicateEntry('education', $index)">Duplicate</button>
+              </div>
             </fieldset>
           }
         </section>
@@ -192,6 +198,11 @@
                 </label>
               </div>
               <button type="button" class="remove-button" (click)="removeEntry('projects', $index)">Remove project</button>
+              <div class="entry-actions">
+                <button type="button" class="text-button" (click)="reorderEntry('projects', $index, $index - 1)" [disabled]="$index === 0">Move up</button>
+                <button type="button" class="text-button" (click)="reorderEntry('projects', $index, $index + 1)" [disabled]="($index + 1) >= details().projects.length">Move down</button>
+                <button type="button" class="text-button" (click)="duplicateEntry('projects', $index)">Duplicate</button>
+              </div>
             </fieldset>
           }
         </section>

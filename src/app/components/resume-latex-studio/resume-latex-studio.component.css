@@ -130,6 +130,12 @@ h2 {
 .panel-heading {
   margin-bottom: 14px;
   align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.heading-actions {
+  display: flex;
+  gap: 8px;
 }
 
 .panel-heading p {
@@ -419,6 +425,18 @@ h2 {
 
 .dark-theme .remove-button {
   color: #ffaaa4;
+}
+
+.entry-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.entry-actions .text-button {
+  min-height: auto;
+  padding: 3px 8px;
+  font-size: 0.74rem;
 }
 
 .validation-message {
@@ -759,5 +777,48 @@ h2 {
 
   .preview-view iframe {
     height: 560px;
+  }
+}
+
+@media print {
+  .resume-studio {
+    --studio-bg: #fff;
+    --panel-bg: #fff;
+    --panel-muted: #fff;
+    --text: #172033;
+    --muted: #64748b;
+    --border: #dbe2ec;
+    --accent: #3156d3;
+    min-height: auto;
+    padding: 0;
+  }
+
+  .studio-layout {
+    margin: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .studio-header,
+  .privacy-note,
+  .studio-footer {
+    display: none;
+  }
+
+  .code-editor,
+  .preview-view iframe {
+    height: auto !important;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  .action-buttons {
+    display: none;
+  }
+
+  .progress-panel,
+  .error-banner,
+  .success-banner {
+    display: none;
   }
 }
