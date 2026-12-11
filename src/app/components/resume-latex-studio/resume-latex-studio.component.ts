@@ -7,12 +7,12 @@ import type { Diagnostic } from 'glyphtex-engine';
 import {
   createEmptyResumeDetails,
   createEmptyResumeEntry,
-  ResumeDetails,
   ResumeEntry,
   ResumeEntrySection,
   ResumeField,
   ResumeLatexService,
 } from '../../services/resume-latex.service';
+import { ResumeTemplate, ResumeDetails, ResumeTemplateService } from '../../services/resume-template.service';
 
 type StudioTab = 'code' | 'preview';
 type CompileState = 'idle' | 'loading' | 'compiling' | 'success' | 'error';
@@ -76,7 +76,7 @@ const SAMPLE_RESUME: ResumeDetails = {
       title: 'BSc, Computer Science',
       location: 'Toronto, ON',
       dates: '2016 - 2020',
-      details: "- Graduated with distinction; Dean's List, 2018 - 2020.\n- Relevant coursework: algorithms, databases, distributed systems, and human-computer interaction.",
+      details: '- Graduated with distinction; Dean\'s List, 2018 - 2020.\n- Relevant coursework: algorithms, databases, distributed systems, and human-computer interaction.',
     },
   ],
   projects: [
@@ -97,6 +97,10 @@ const SAMPLE_RESUME: ResumeDetails = {
   ],
   skills: 'Languages: TypeScript, JavaScript, HTML5, CSS3\nFrameworks: Angular, RxJS, Node.js\nTesting: Vitest, Jest, Playwright, accessibility testing\nTools: Git, GitHub Actions, Figma, Chrome DevTools\nPractices: responsive design, WCAG, CI/CD, code review',
   certifications: 'AWS Certified Cloud Practitioner (2024)\nProfessional Scrum Master I (2023)',
+  achievements: '',
+  languages: '',
+  internships: [],
+  customSections: [],
 };
 
 const TEXT_FIELDS: ResumeField[] = [
@@ -136,11 +140,14 @@ export class ResumeLatexStudioComponent implements OnDestroy {
   readonly darkTheme = signal(false);
   readonly autoSaveMessage = signal('');
   readonly codeWasEdited = signal(false);
+  readonly templateId = signal<string>('modern-professional');
+  readonly availableTemplates = signal<ResumeTemplate[]>([]);
 
   private worker?: Worker;
 
   constructor(
     private readonly resumeLatex: ResumeLatexService,
+    private readonly resumeTemplateService: ResumeTemplateService,
     private readonly sanitizer: DomSanitizer,
   ) {
     try {
@@ -173,10 +180,11 @@ export class ResumeLatexStudioComponent implements OnDestroy {
   onEntryInput(section: ResumeEntrySection, index: number, field: keyof ResumeEntry, event: Event): void {
     const input = event.target;
     if (!(input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement)) return;
+    const value = input.value;
     this.details.update((details) => ({
       ...details,
       [section]: details[section].map((entry, entryIndex) =>
-        entryIndex === index ? { ...entry, [field]: input.value } : entry),
+        entryIndex === index ? { ...entry, [field]: value } : entry),
     }));
     this.onDetailsChanged();
   }
@@ -225,18 +233,16 @@ export class ResumeLatexStudioComponent implements OnDestroy {
     this.autoSaveMessage.set('Sample saved on this device');
   }
 
-  clearResume(): void {
-    this.details.set(createEmptyResumeDetails());
-    this.onDetailsChanged();
-    this.autoSaveMessage.set('New blank resume started');
+  private loadAvailableTemplates(): void {
+    const templates = this.resumeTemplateService.getTemplates();
+    this.availableTemplates.set(templates);
   }
 
-  onCodeInput(event: Event): void {
-    const input = event.target;
-    if (!(input instanceof HTMLTextAreaElement)) return;
-    this.latexCode.set(input.value);
-    this.codeWasEdited.set(true);
-    this.clearCompileResult();
+  selectTemplate(event: Event): void {
+    const select = event.target as HTMLSelectElement;
+    const templateId = select.value;
+    this.templateId.set(templateId);
+    this.updateGeneratedCode();
   }
 
   compile(): void {
@@ -364,8 +370,20 @@ export class ResumeLatexStudioComponent implements OnDestroy {
   }
 
   private updateGeneratedCode(): void {
-    this.latexCode.set(this.resumeLatex.generate(this.details()));
+    const template = this.resumeTemplateService.getTemplate(this.templateId());
+    if (!template) {
+      console.error('Selected template not found');
+      return;
+    }
+    this.latexCode.set(template.generate(this.details()));
     this.codeWasEdited.set(false);
+    this.clearCompileResult();
+  }
+
+  private onCodeInput(event: Event): void {
+    const textarea = event.target as HTMLTextAreaElement;
+    this.latexCode.set(textarea.value);
+    this.codeWasEdited.set(true);
     this.clearCompileResult();
   }
 

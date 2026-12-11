@@ -8,6 +8,12 @@ export interface ResumeEntry {
   details: string;
 }
 
+export interface CustomSection {
+  title: string;
+  entries: ResumeEntry[];
+  isVisible: boolean;
+}
+
 export type ResumeEntrySection = 'experience' | 'education' | 'projects';
 export type ResumeField = 'name' | 'email' | 'phone' | 'location' | 'website' | 'linkedin' | 'summary' | 'skills' | 'certifications';
 
@@ -24,6 +30,10 @@ export interface ResumeDetails {
   projects: ResumeEntry[];
   skills: string;
   certifications: string;
+  achievements: string;
+  languages: string;
+  internships: ResumeEntry[];
+  customSections: CustomSection[];
 }
 
 const LATEX_ESCAPES: Record<string, string> = {
@@ -63,6 +73,10 @@ export function createEmptyResumeDetails(): ResumeDetails {
     projects: [],
     skills: '',
     certifications: '',
+    achievements: '',
+    languages: '',
+    internships: [],
+    customSections: [],
   };
 }
 
