@@ -39,7 +39,19 @@
           <h2 id="resume-input-title">Resume details</h2>
           <p>Required: your name and at least one Experience, Education, or Projects entry.</p>
         </div>
-        <button class="text-button" type="button" (click)="loadSample()">Load sample</button>
+        <div class="heading-actions">
+          <label class="form-field template-selector">
+            <span>Template</span>
+            <select [value]="templateId()" (change)="selectTemplate($event)" aria-label="Resume template">
+              @for (tmpl of availableTemplates(); track tmpl.id) {
+                <option [value]="tmpl.id" [title]="tmpl.description">
+                  {{ tmpl.name }}{{ tmpl.isATSFriendly ? ' (ATS-friendly)' : '' }}
+                </option>
+              }
+            </select>
+          </label>
+          <button class="text-button" type="button" (click)="loadSample()">Load sample</button>
+        </div>
       </div>
 
       <div class="form-fields">
