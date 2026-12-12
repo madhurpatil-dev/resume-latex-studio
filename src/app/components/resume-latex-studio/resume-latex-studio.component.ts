@@ -140,7 +140,7 @@ export class ResumeLatexStudioComponent implements OnDestroy {
   readonly darkTheme = signal(false);
   readonly autoSaveMessage = signal('');
   readonly codeWasEdited = signal(false);
-  readonly templateId = signal<string>('modern-professional');
+  readonly templateId = signal<string>('jakes-resume');
   readonly availableTemplates = signal<ResumeTemplate[]>([]);
 
   private worker?: Worker;
@@ -162,6 +162,7 @@ export class ResumeLatexStudioComponent implements OnDestroy {
     } catch {
       // Theme persistence unavailable; default theme is used.
     }
+    this.loadAvailableTemplates();
     this.updateGeneratedCode();
   }
 
