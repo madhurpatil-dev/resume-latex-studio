@@ -1,14 +1,14 @@
 import { Component } from '@angular/core';
-import { ResumeLatexStudioComponent } from './components/resume-latex-studio/resume-latex-studio.component';
+import { ResumeEliteComponent } from './components/resume-latex-studio/resume-elite.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [ResumeLatexStudioComponent],
+  imports: [ResumeEliteComponent],
   template: `
     <div class="app-shell">
       <main class="app-content">
-        <app-resume-latex-studio />
+        <app-resume-elite />
       </main>
       <footer class="site-footer">
         <div class="footer-inner">

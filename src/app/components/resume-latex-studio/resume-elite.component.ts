@@ -38,7 +38,7 @@ interface FailureMessage {
 
 type WorkerMessage = ProgressMessage | ResultMessage | FailureMessage;
 
-const STORAGE_KEY = 'resume-latex-studio-standalone-form-v1';
+const STORAGE_KEY = 'resume-elite-standalone-form-v1';
 const SAMPLE_RESUME: ResumeDetails = {
   name: 'Jordan Lee',
   email: 'jordan.lee@email.example',
@@ -116,13 +116,13 @@ const TEXT_FIELDS: ResumeField[] = [
 ];
 
 @Component({
-  selector: 'app-resume-latex-studio',
+  selector: 'app-resume-elite',
   standalone: true,
   imports: [CommonModule, FormsModule],
-  templateUrl: './resume-latex-studio.component.html',
-  styleUrl: './resume-latex-studio.component.css',
+  templateUrl: './resume-elite.component.html',
+  styleUrl: './resume-elite.component.css',
 })
-export class ResumeLatexStudioComponent implements OnDestroy {
+export class ResumeEliteComponent implements OnDestroy {
   @ViewChild('codeEditor') private codeEditor?: ElementRef<HTMLTextAreaElement>;
 
   readonly details = signal(createEmptyResumeDetails());
@@ -157,7 +157,7 @@ export class ResumeLatexStudioComponent implements OnDestroy {
       this.autoSaveMessage.set('Saved form data could not be loaded; starting with blank fields.');
     }
     try {
-      const savedTheme = localStorage.getItem('resume-latex-studio-theme');
+      const savedTheme = localStorage.getItem('resume-elite-theme');
       if (savedTheme === 'dark') this.darkTheme.set(true);
     } catch {
       // Theme persistence unavailable; default theme is used.
@@ -279,7 +279,7 @@ export class ResumeLatexStudioComponent implements OnDestroy {
     this.progressMessage.set('Preparing the local LaTeX engine…');
 
     try {
-      this.worker ??= new Worker(new URL('./resume-latex.worker', import.meta.url), { type: 'module' });
+      this.worker ??= new Worker(new URL('./resume-elite.worker', import.meta.url), { type: 'module' });
       this.worker.onmessage = (event: MessageEvent<WorkerMessage>) => this.handleWorkerMessage(event.data);
       this.worker.onerror = () => {
         this.errorMessage.set('The local compiler worker stopped unexpectedly. Try compiling again.');
@@ -346,7 +346,7 @@ export class ResumeLatexStudioComponent implements OnDestroy {
   toggleTheme(): void {
     this.darkTheme.update((isDark) => !isDark);
     try {
-      localStorage.setItem('resume-latex-studio-theme', this.darkTheme() ? 'dark' : 'light');
+      localStorage.setItem('resume-elite-theme', this.darkTheme() ? 'dark' : 'light');
     } catch {
       // Storage unavailable; theme only applies to this session.
     }

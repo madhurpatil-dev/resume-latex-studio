@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "resume-latex-studio": {
+    "resume-elite": {
       "projectType": "application",
       "root": "",
       "sourceRoot": "src",
@@ -12,7 +12,7 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "outputPath": "dist/resume-latex-studio",
+            "outputPath": "dist/resume-elite",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": ["zone.js"],
@@ -63,10 +63,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "resume-latex-studio:build:production"
+              "buildTarget": "resume-elite:build:production"
             },
             "development": {
-              "buildTarget": "resume-latex-studio:build:development"
+              "buildTarget": "resume-elite:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -74,7 +74,7 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "buildTarget": "resume-latex-studio:build:development",
+            "buildTarget": "resume-elite:build:development",
             "tsConfig": "tsconfig.spec.json"
           }
         }
