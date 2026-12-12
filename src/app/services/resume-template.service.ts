@@ -348,6 +348,26 @@ const TEMPLATE_CONFIGS: Record<string, TemplateConfig> = {
     fontSize: '10pt',
     nameStyle: 'large-smallcaps',
   },
+  'jakes-resume': {
+    documentClass: String.raw`\documentclass[10pt]{article}`,
+    geometryOptions: String.raw`\usepackage[margin=0.75in]{geometry}`,
+    accentColor: '0f172a',
+    headerStyle: 'centered',
+    entryFormat: 'standard',
+    sectionRule: true,
+    fontSize: '10pt',
+    nameStyle: 'large-bold',
+  },
+  'security-engineer-specialized': {
+    documentClass: String.raw`\documentclass[10pt]{article}`,
+    geometryOptions: String.raw`\usepackage[margin=0.8in]{geometry}`,
+    accentColor: 'b91c1c',
+    headerStyle: 'centered',
+    entryFormat: 'standard',
+    sectionRule: true,
+    fontSize: '10pt',
+    nameStyle: 'large-bold',
+  },
 };
 
 function buildTemplate(templateId: string, details: ResumeDetails): string {
@@ -628,6 +648,22 @@ export class ResumeTemplateService {
       description: 'Slightly more distinctive design for creative and hybrid roles',
       isATSFriendly: false,
       generate: (details) => buildTemplate('creative-professional', details),
+    },
+    {
+      id: 'jakes-resume',
+      name: "Jake's Resume",
+      category: 'software-engineering',
+      description: 'Jake\'s classic software engineer resume template — clean, centered header with ATS-friendly structure',
+      isATSFriendly: true,
+      generate: (details) => buildTemplate('jakes-resume', details),
+    },
+    {
+      id: 'security-engineer-specialized',
+      name: 'Security Engineer – Specialized',
+      category: 'software-engineering',
+      description: 'Security-focused template with certifications, clearances, and toolchain highlights',
+      isATSFriendly: true,
+      generate: (details) => buildTemplate('security-engineer-specialized', details),
     },
   ];
 
