@@ -233,6 +233,19 @@ export class ResumeLatexStudioComponent implements OnDestroy {
     this.autoSaveMessage.set('Sample saved on this device');
   }
 
+  clearResume(): void {
+    this.details.set(createEmptyResumeDetails());
+    this.latexCode.set('');
+    this.codeWasEdited.set(false);
+    this.clearCompileResult();
+    this.autoSaveMessage.set('Resume cleared');
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Storage unavailable; cleared resume stays in this tab only.
+    }
+  }
+
   private loadAvailableTemplates(): void {
     const templates = this.resumeTemplateService.getTemplates();
     this.availableTemplates.set(templates);
