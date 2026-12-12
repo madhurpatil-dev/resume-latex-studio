@@ -40,18 +40,18 @@
           <p>Required: your name and at least one Experience, Education, or Projects entry.</p>
         </div>
         <div class="heading-actions">
-          <label class="text-button">
-            Template
-            <select class="template-selector" (change)="selectTemplate($event)" aria-label="Select resume template">
+          <div class="template-control">
+            <label for="template-select" class="template-label">Template</label>
+            <select id="template-select" class="template-selector" (change)="selectTemplate($event)" aria-label="Select resume template">
               @for (template of availableTemplates(); track template.id) {
                 <option [value]="template.id">{{ template.name }}{{ template.isATSFriendly ? ' (ATS-friendly)' : '' }}</option>
               } @empty {
                 <option disabled>No templates loaded</option>
               }
             </select>
-          </label>
+          </div>
           <button class="text-button" type="button" (click)="loadSample()">Load sample</button>
-      <button class="text-button" type="button" (click)="clearResume()">New resume</button>
+          <button class="text-button" type="button" (click)="clearResume()">New resume</button>
           <button class="text-button" type="button" (click)="downloadResumeData()">Export JSON</button>
           <label class="text-button" style="cursor: pointer;">
             Import JSON
